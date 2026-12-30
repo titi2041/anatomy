@@ -459,7 +459,7 @@ const scrollC = (t) => {
 const RUN = { hub: 6.4, rim: 17.4, top: 87, bottom: 73, count: 13, sweep: -0.95 };
 const VANE = { r: 23.4, length: 8.4, z0: 77, z1: 86, count: 20 };
 const ROT = { r: 20, z0: 132, z1: 160, count: 12, top: [8.5, 18.6] };
-const KEYS = [{ r: 4.6, z0: 90, z1: 127, count: 3 }, { r: 8, z0: 167, z1: 175, count: 8 }];
+const KEYS = [{ r: 4.6, z0: 92, z1: 103.4, count: 3 }, { r: 8, z0: 167, z1: 175, count: 8 }];
 const PARTS_DATA = { centre: C, view: (62 * Math.PI) / 180, runner: RUN, vanes: VANE, rotor: ROT, keys: KEYS };
 const PARTS = makeParts(k.iso, P, PARTS_DATA);
 const { polar, path3 } = PARTS;
