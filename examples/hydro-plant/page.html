@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vízerőmű: a víztől a hálózatig</title>
+<style>/*CSS*/</style>
+</head>
+<body class="iso" data-theme="dark" data-view="metszet" data-mode="phase">
+<main id="stage" tabindex="0" role="group" aria-label="Interaktív vízerőmű-modell. Nyilak: fázisváltás, szóköz: lejátszás vagy szünet, plusz és mínusz: nagyítás, 0: alaphelyzet, 1–3: nézet.">
+  <div id="world"><!--BASE--><!--MAIN--></div>
+  <canvas id="flow" aria-hidden="true"></canvas>
+</main>
+<header id="head">
+  <p class="fig">1. ábra</p>
+  <h1>Duzzasztógátas vízerőmű</h1>
+  <p class="sub">a víztől a 400 kV-os hálózatig</p>
+</header>
+<nav id="views" class="panel" aria-label="Nézet">
+  <div class="seg" role="group" aria-label="Nézetkapcsoló">
+    <button data-view-set="kulso">Külső</button><button data-view-set="metszet">Metszet</button><button data-view-set="rontgen">Röntgen</button>
+  </div>
+  <button id="parts-toggle" aria-expanded="false" aria-controls="parts">Részegységek</button>
+  <div class="zoom" role="group" aria-label="Nagyítás">
+    <button id="zoom-out" aria-label="Kicsinyítés">−</button><button id="zoom-in" aria-label="Nagyítás">+</button>
+  </div>
+  <button id="follow" aria-pressed="false">Kamera követi</button>
+  <button id="reset">Nézet alaphelyzetbe</button>
+</nav>
+<div id="parts" class="panel" hidden></div>
+  <dl id="readout" class="panel" aria-label="Üzemi értékek">
+    <div><dt>Vízhozam</dt><dd id="r-q"></dd></div>
+    <div><dt>Nettó esés</dt><dd id="r-h"></dd></div>
+    <div><dt>Turbina η</dt><dd id="r-eta"></dd></div>
+    <div><dt>Fordulat</dt><dd id="r-n"></dd></div>
+    <div><dt>Teljesítmény</dt><dd id="r-p"></dd></div>
+    <div><dt>Áram 15 / 400 kV</dt><dd id="r-i"></dd></div>
+  </dl>
+<aside id="card" class="panel" hidden aria-live="polite">
+  <button id="card-close" aria-label="Bezárás">×</button>
+  <h2 id="card-name"></h2>
+  <dl>
+    <dt>Szerepe</dt><dd id="card-role"></dd>
+    <dt>Energiaátalakulás</dt><dd id="card-energy"></dd>
+    <dt>Jó tudni</dt><dd id="card-fact"></dd>
+  </dl>
+  <div class="row"><button id="card-zoom">Ráközelítés</button><button id="card-iso" aria-pressed="false">Kiemelés</button></div>
+</aside>
+<section id="deck">
+  <div id="caption" class="panel" aria-live="polite">
+    <p class="step"><b id="cap-n">1/6</b><span id="cap-energy"></span></p>
+    <h2 id="cap-title"></h2>
+    <p id="cap-text"></p>
+  </div>
+  <div id="bar" class="panel">
+    <div class="trans">
+      <button id="prev" aria-label="Előző fázis"><svg viewBox="0 0 16 16"><path d="M12 3 5.5 8 12 13zM4 3v10"/></svg></button>
+      <button id="play"><svg viewBox="0 0 16 16"><path id="play-icon" d="M5 3v10M11 3v10"/></svg><span id="play-text">Szünet</span></button>
+      <button id="next" aria-label="Következő fázis"><svg viewBox="0 0 16 16"><path d="M4 3l6.500 5L4 13zM12 3v10"/></svg></button>
+    </div>
+    <ol id="steps"></ol>
+    <button id="cont" class="toggle" aria-pressed="false">Folyamatos üzem</button>
+    <button id="spill" class="toggle" aria-pressed="false">Árapasztó nyitása</button>
+    <div class="load">
+      <label for="load">Terhelés <output id="load-out"></output></label>
+      <input id="load" type="range" min="0" max="100" step="any" value="50">
+      <div class="marks"><button data-load="40">Alacsony</button><button data-load="100">Névleges</button><button data-load="115">Csúcsüzem</button></div>
+    </div>
+  </div>
+  <p id="note">Szemléltető, nem méretarányos modell. A gép valójában szinkron fordulaton (150 1/min) jár, az animáció a terheléssel együtt lassul és gyorsul.</p>
+</section>
+<script>/*DATA*/</script>
+<script type="module">/*JS*/</script>
+</body>
+</html>
